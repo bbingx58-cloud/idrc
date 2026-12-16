@@ -1,0 +1,633 @@
+{
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "desc": "Airy rush of wind: band-limited noise that swells up and fades out, a mid-frequency sweep, slightly left to right.",
+   "use": "Fast camera moves, a character or object zipping past, a cut transition between shots, a scene wipe.",
+   "params": {
+    "len": "0.4-1.5 s (default 0.7)"
+   }
+  },
+  {
+   "kind": "whoosh_fast",
+   "desc": "Short, bright and sharp 'fwip' of air with a quick peak and a tight tail.",
+   "use": "Hard cuts, snappy UI-style transitions, a punch or a tail whip, a blink-fast dash.",
+   "params": {
+    "len": "0.15-0.6 s (default 0.3)"
+   }
+  },
+  {
+   "kind": "swoosh_up",
+   "desc": "A rising airy sweep (pitch and brightness climb) ending in a bright puff; like something launching upwards.",
+   "use": "Rocket or character launched into the sky, camera tilting up, an object lifted, cheerful 'up' transition.",
+   "params": {
+    "len": "0.4-1.5 s (default 0.8)"
+   }
+  },
+  {
+   "kind": "swoosh_down",
+   "desc": "A falling airy sweep: starts bright and loud, sinks to a low breath; like something plunging or being dropped.",
+   "use": "Character or object falling, camera dropping, deflating moment, a 'down' transition.",
+   "params": {
+    "len": "0.4-1.5 s (default 0.8)"
+   }
+  },
+  {
+   "kind": "swish",
+   "desc": "Tiny soft cloth or limb swish, a quick light hiss of high-passed noise.",
+   "use": "Arm wave, cape flick, sword or stick swing, a hat tipping, quick small gestures.",
+   "params": {
+    "len": "0.1-0.4 s (default 0.18)"
+   }
+  },
+  {
+   "kind": "impact",
+   "desc": "Heavy cinematic hit: a deep sub thump with a pitch drop, a crunch of noise on top and a short low ring.",
+   "use": "A big beat landing: something huge hits the ground, a title slam, a dramatic reveal, a heavy collision.",
+   "params": {
+    "len": "0.5-2 s (default 1.2)"
+   }
+  },
+  {
+   "kind": "thud",
+   "desc": "Solid low thump, like a sack or a body landing on the ground: round and short with a hint of dull slap.",
+   "use": "Something dropping, a character landing, a closed door bump, a fall that is not too hard.",
+   "params": {
+    "len": "0.2-0.8 s (default 0.4)"
+   }
+  },
+  {
+   "kind": "thud_soft",
+   "desc": "Muffled soft bump, like something landing on carpet, grass or a pillow.",
+   "use": "Gentle landings, a hat dropping, a soft body bump, something placed down quietly.",
+   "params": {
+    "len": "0.15-0.6 s (default 0.3)"
+   }
+  },
+  {
+   "kind": "stomp",
+   "desc": "A heavy foot stamp: boom of floor, a dull ground knock and a puff of dust noise.",
+   "use": "A giant or an angry character stomping, a marching beat, a tantrum, a heavy footstep for emphasis.",
+   "params": {
+    "len": "0.3-1 s (default 0.5)"
+   }
+  },
+  {
+   "kind": "hit_comic",
+   "desc": "Cartoon punch: a snappy slap of noise plus a falling 'bwap' tone and a short wooden knock.",
+   "use": "Slapstick punch or slap, a character getting bonked in a fight, a comedic collision, a hit that sends stars.",
+   "params": {
+    "len": "0.2-0.6 s (default 0.35)"
+   }
+  },
+  {
+   "kind": "boing",
+   "desc": "Springy cartoon 'boioioing': a tone that wobbles up and down in pitch like a bent spring, decaying.",
+   "use": "Bouncing, a trampoline, a spring, a character bouncing off something, a doorstop twang, wobbly landings.",
+   "params": {
+    "len": "0.4-1.5 s (default 0.8)",
+    "pitch": "semitones"
+   }
+  },
+  {
+   "kind": "pop",
+   "desc": "A short round 'bloop' pop: a bubble bursting, quick falling sine blip with a tiny click.",
+   "use": "Something appearing or disappearing, a bubble pop, a cork, a poke, a small comedic reveal.",
+   "params": {
+    "len": "0.05-0.3 s (default 0.12)"
+   }
+  },
+  {
+   "kind": "bonk",
+   "desc": "Hollow wooden 'bonk', like hitting a coconut or a log with a mallet; pitch falls slightly.",
+   "use": "A head bonk, a frying pan hit, a character walking into a pole, a wooden hammer tap.",
+   "params": {
+    "len": "0.15-0.6 s (default 0.3)"
+   }
+  },
+  {
+   "kind": "slide_whistle_up",
+   "desc": "Slide whistle swooping upward, a pure wobbly tone that glides from low to high.",
+   "use": "Cartoon surprise, something rising or drifting up, a sly idea, a comedic 'ooh' moment.",
+   "params": {
+    "len": "0.3-1.5 s (default 0.7)"
+   }
+  },
+  {
+   "kind": "slide_whistle_down",
+   "desc": "Slide whistle swooping downward from high to low; the classic cartoon fall or fail.",
+   "use": "Something falling off a cliff, a deflating plan, a character slipping, a comedic failure.",
+   "params": {
+    "len": "0.3-1.5 s (default 0.8)"
+   }
+  },
+  {
+   "kind": "snap",
+   "desc": "Sharp dry snap, like a twig or a thin chain link breaking: a bright click followed by a tiny ring.",
+   "use": "A rope or bolt giving way, a twig under foot, finger snap, something breaking in tension.",
+   "params": {
+    "len": "0.1-0.6 s (default 0.3)"
+   }
+  },
+  {
+   "kind": "crack",
+   "desc": "A deeper wooden crack, like a branch or plank splitting, with a low thump and a splintering tail.",
+   "use": "A beam or board breaking, a tree limb, ice cracking, a wall splitting before collapse.",
+   "params": {
+    "len": "0.3-1.2 s (default 0.6)"
+   }
+  },
+  {
+   "kind": "creak",
+   "desc": "A wooden creak, like an old door or a loaded plank: squeaky stick-slip friction with a pitch bend.",
+   "use": "Old bridges, doors, floorboards, ship decks, anything straining or opening slowly; builds suspense.",
+   "params": {
+    "len": "0.3-2 s (default 0.8)",
+    "pitch": "semitones"
+   }
+  },
+  {
+   "kind": "groan",
+   "desc": "Long low groan of heavy timber or iron under strain: slow rubbing creak plus a deep wavering moan.",
+   "use": "Structure about to fail, giant creature stirring, ship hull, tense build before a collapse or fall.",
+   "params": {
+    "len": "1-4 s (default 2.0)"
+   }
+  },
+  {
+   "kind": "splash_small",
+   "desc": "Small splash: a quick slap of water, a burst of bubbles and a few droplets. Something light dropped in water.",
+   "use": "A pebble, a foot, a fish or a hat falling into water, someone dipping a hand, a small plop.",
+   "params": {
+    "len": "0.3-1.2 s (default 0.7)"
+   }
+  },
+  {
+   "kind": "splash_big",
+   "desc": "Big splash: deep boom of water displaced, a wide wet slap, then a long cascade of bubbles and spray.",
+   "use": "Large things falling into a river or sea (a bridge, a person off a cliff, a cannonball), a belly flop.",
+   "params": {
+    "len": "1-3.5 s (default 2.4)"
+   }
+  },
+  {
+   "kind": "drip",
+   "desc": "A single water droplet 'plink': a tiny rising bubble tone with a soft echo.",
+   "use": "A leaky ceiling, a tap, cave or sewer ambience, a tense quiet beat, sweat; repeat with different seeds.",
+   "params": {
+    "len": "0.15-0.6 s (default 0.3)",
+    "pitch": "semitones"
+   }
+  },
+  {
+   "kind": "crash",
+   "desc": "Chaotic crash of debris and metal or glass: a wide noise burst followed by a scatter of clinks and clatter.",
+   "use": "Things collapsing or falling over, a kitchen disaster, a cart overturned, a bridge falling apart.",
+   "params": {
+    "len": "0.8-3 s (default 1.6)"
+   }
+  },
+  {
+   "kind": "rubble",
+   "desc": "Rolling and tumbling stones: many dull knocks and gritty clatter that start dense and thin out.",
+   "use": "Collapse aftermath, rockfall, a wall coming down, avalanche of small stones, ruins settling.",
+   "params": {
+    "len": "1-4 s (default 2.2)"
+   }
+  },
+  {
+   "kind": "glass_break",
+   "desc": "Shattering glass: a sharp burst then a shower of high tinkling shards.",
+   "use": "A window, bottle or mirror breaking, an ice sculpture dropping, a fragile thing ruined.",
+   "params": {
+    "len": "0.6-2 s (default 1.2)"
+   }
+  },
+  {
+   "kind": "bell",
+   "desc": "A church or hand bell strike: rich metallic tone with inharmonic overtones and a long ring-out.",
+   "use": "Church clock, school bell, ship bell, a solemn or funny 'dong', start of a round, a hotel counter.",
+   "params": {
+    "len": "1-4 s (default 2.5)",
+    "pitch": "semitones"
+   }
+  },
+  {
+   "kind": "ding",
+   "desc": "A single bright small bell 'ding': clean high metallic ping with a short ring.",
+   "use": "Correct answer, a notification, an idea popping up, elevator arrival, a point scored, a counter bell.",
+   "params": {
+    "len": "0.4-2 s (default 0.9)",
+    "pitch": "semitones"
+   }
+  },
+  {
+   "kind": "chime",
+   "desc": "Soft wind-chime tinkle: a loose cascade of 4-6 gentle pentatonic bell notes.",
+   "use": "Dreamy transitions, a magical or peaceful moment, a flashback, morning, a soft scene opening.",
+   "params": {
+    "len": "1-3 s (default 1.8)"
+   }
+  },
+  {
+   "kind": "sparkle",
+   "desc": "Glittery rising twinkle: quick ascending high bell notes with a dusting of tiny glints.",
+   "use": "Magic dust, a shiny reveal, a star, a clean or fixed thing, a wish granted, a cute highlight.",
+   "params": {
+    "len": "0.4-1.5 s (default 0.8)"
+   }
+  },
+  {
+   "kind": "riser",
+   "desc": "Tension riser: noise and a tone that climb in pitch and loudness with an accelerating shimmer, ending abruptly at the top.",
+   "use": "Build-up before a reveal, drop or punchline; a countdown feel; use ending exactly where the next big thing lands.",
+   "params": {
+    "len": "1-8 s (default 3)"
+   }
+  },
+  {
+   "kind": "downlifter",
+   "desc": "Falling sweep: a loud bright noise-and-tone whoosh that sinks in pitch and fades to nothing.",
+   "use": "Release after a big moment, deflation, a scene winding down, a falling transition after an impact.",
+   "params": {
+    "len": "0.8-5 s (default 2)"
+   }
+  },
+  {
+   "kind": "boom",
+   "desc": "Deep rolling sub-bass boom with a rumble tail, like distant thunder or a cannon heard through the floor.",
+   "use": "Explosion, thunder, a big door or monster, a dramatic title hit, a bass drop.",
+   "params": {
+    "len": "1-4 s (default 2.5)"
+   }
+  },
+  {
+   "kind": "drum_roll",
+   "desc": "Military snare drum roll: a rapid buzz of strokes that grows from soft to loud.",
+   "use": "Suspense before a reveal, circus act, a countdown to results, a trial, a spotlight moment.",
+   "params": {
+    "len": "0.8-5 s (default 2)"
+   }
+  },
+  {
+   "kind": "cymbal",
+   "desc": "Crash cymbal: a splashy burst of shimmering metallic noise that decays over a couple of seconds.",
+   "use": "Punchline hit (ba-dum-tss), a big finish, a transition accent, a dramatic stab.",
+   "params": {
+    "len": "0.8-4 s (default 2.4)"
+   }
+  },
+  {
+   "kind": "record_scratch",
+   "desc": "Record-scratch screech: a vinyl 'wiiiirk' - a grating tone that wobbles and slides to a stop.",
+   "use": "Freeze-frame 'wait, what?', an awkward interruption, music stopping abruptly, a sudden twist.",
+   "params": {
+    "len": "0.4-1.5 s (default 0.8)"
+   }
+  },
+  {
+   "kind": "crowd_murmur",
+   "desc": "Indistinct chatter of a crowd: dozens of overlapping mumbling voices with no readable words.",
+   "use": "Town square, audience waiting, party, market, a hall full of people, background for a gathering.",
+   "params": {
+    "len": "1-30 s (default 3)"
+   }
+  },
+  {
+   "kind": "applause",
+   "desc": "Audience applause: a dense patter of clapping hands that swells, sustains and thins out.",
+   "use": "A performance finishes, a speech, success celebration, a crowd approving; also comedic 'slow clap' with short len.",
+   "params": {
+    "len": "1-12 s (default 3.5)"
+   }
+  },
+  {
+   "kind": "crowd_gasp",
+   "desc": "A crowd's collective 'ooooh' gasp: a swell of breathy vowel noise that rises quickly then tails off.",
+   "use": "Shock reveal, near-miss, something terrible about to happen, 'ooh' at a bad joke or impressive feat.",
+   "params": {
+    "len": "0.5-2 s (default 1.1)"
+   }
+  },
+  {
+   "kind": "cheer",
+   "desc": "A crowd cheering 'yaaay!': a dozen voices on a bright open vowel, rising then fading, with hand-clap fizz.",
+   "use": "Victory, a goal, birthday party, rescue success, kids celebrating; combine with applause.",
+   "params": {
+    "len": "0.8-3 s (default 1.6)"
+   }
+  },
+  {
+   "kind": "footstep_wood",
+   "desc": "One footstep: a hollow 'tok' of a shoe on wooden planks, with a low thump and a plank resonance.",
+   "use": "Walking / running / marching on bridges, docks, cabins, stages, floors. Repeat the event per step (the Processor's auto footsteps already do this for walking actors).",
+   "params": {
+    "len": "n/a",
+    "pitch": "semitones"
+   }
+  },
+  {
+   "kind": "footstep_stone",
+   "desc": "One footstep: a hard clicking 'tick' of a shoe on stone or cobbles, bright with a short ring.",
+   "use": "Walking / running / marching on town squares, castles, quays, pavements. Repeat the event per step (the Processor's auto footsteps already do this for walking actors).",
+   "params": {
+    "len": "n/a",
+    "pitch": "semitones"
+   }
+  },
+  {
+   "kind": "footstep_grass",
+   "desc": "One footstep: a soft muffled 'fff-thup' of a foot on grass: low thump with a rustle.",
+   "use": "Walking / running / marching on meadows, parks, fields, forest floor. Repeat the event per step (the Processor's auto footsteps already do this for walking actors).",
+   "params": {
+    "len": "n/a",
+    "pitch": "semitones"
+   }
+  },
+  {
+   "kind": "footstep_sand",
+   "desc": "One footstep: a gritty hissing 'shh' crunch of sand grains under a foot.",
+   "use": "Walking / running / marching on beach, desert, a sandbox. Repeat the event per step (the Processor's auto footsteps already do this for walking actors).",
+   "params": {
+    "len": "n/a",
+    "pitch": "semitones"
+   }
+  },
+  {
+   "kind": "footstep_snow",
+   "desc": "One footstep: a squeaky crunch of compacting snow: dense small grains with a high squeak.",
+   "use": "Walking / running / marching on winter scenes, mountains, arctic. Repeat the event per step (the Processor's auto footsteps already do this for walking actors).",
+   "params": {
+    "len": "n/a",
+    "pitch": "semitones"
+   }
+  },
+  {
+   "kind": "footstep_water",
+   "desc": "One footstep: a wet 'splosh' of a foot wading in shallow water, with bubbles.",
+   "use": "Walking / running / marching on puddles, shallows, rivers, rainy streets. Repeat the event per step (the Processor's auto footsteps already do this for walking actors).",
+   "params": {
+    "len": "n/a",
+    "pitch": "semitones"
+   }
+  },
+  {
+   "kind": "clock_tick",
+   "desc": "A dry clock 'tick-tock' pair: two short wooden clicks, the second slightly lower.",
+   "use": "Waiting, time running out, suspense, a bored classroom, a deadline; repeat once per second.",
+   "params": {
+    "len": "n/a"
+   }
+  },
+  {
+   "kind": "alarm",
+   "desc": "Electronic alarm: a harsh two-tone beeping siren repeated several times.",
+   "use": "Alarm clock, fire or security alarm, an emergency, a wake-up, a danger warning.",
+   "params": {
+    "len": "0.8-5 s (default 2)"
+   }
+  },
+  {
+   "kind": "zap",
+   "desc": "Electric zap: a fast buzzing sawtooth that dives in pitch with crackling noise.",
+   "use": "Electric shock, laser or ray gun, a spark, a robot glitch, lightning near-miss, a static jolt.",
+   "params": {
+    "len": "0.2-1 s (default 0.45)"
+   }
+  },
+  {
+   "kind": "magic",
+   "desc": "Magical shimmer: a rising glassy glissando under swirling high bell tones and a sparkle tail.",
+   "use": "Spell casting, transformation, a fairy appearing, a wish, something enchanted switching on.",
+   "params": {
+    "len": "0.8-3 s (default 1.6)"
+   }
+  },
+  {
+   "kind": "sad_glide",
+   "desc": "Sad trombone 'wah wah wah-wahhh': a muted brassy tone stepping down and sagging in pitch.",
+   "use": "Failure, disappointment, a bad joke, a sad letdown, losing; the classic comedic fail.",
+   "params": {
+    "len": "1-3 s (default 2)"
+   }
+  },
+  {
+   "kind": "success_jingle",
+   "desc": "Short cheerful win jingle: a bright marimba-and-bell arpeggio of a major chord ending on a held sparkling chord.",
+   "use": "Puzzle solved, level complete, mission accomplished, a good-news reveal, a reward.",
+   "params": {
+    "len": "1-3 s (default 1.6)"
+   }
+  },
+  {
+   "kind": "stinger",
+   "desc": "Dramatic orchestral stab: a brassy minor cluster with timpani and cymbal swell, ringing for a second or two.",
+   "use": "A shocking reveal, villain appearance, 'dun dun dunnn', cliffhanger, a serious turn.",
+   "params": {
+    "len": "0.8-3 s (default 1.6)"
+   }
+  },
+  {
+   "kind": "knock",
+   "desc": "Knuckles knocking on a wooden door: three hollow 'tok tok tok' raps.",
+   "use": "Someone arriving, a door, a tense pause, a polite request to enter, a wooden board tapped.",
+   "params": {
+    "len": "n/a"
+   }
+  },
+  {
+   "kind": "coin",
+   "desc": "Coin pick-up 'ba-ding': two quick bright metallic notes, the second held.",
+   "use": "Collecting a coin or treasure, getting paid, a point, a lucky find, a shop.",
+   "params": {
+    "len": "n/a"
+   }
+  },
+  {
+   "kind": "heartbeat",
+   "desc": "A soft double 'lub-dub' heartbeat: two low thumps, the second a bit lighter.",
+   "use": "Fear, suspense, love, being caught, waiting; repeat each ~0.8 s and speed up for panic.",
+   "params": {
+    "len": "n/a"
+   }
+  },
+  {
+   "kind": "honk",
+   "desc": "Cartoon horn 'hoo-onk': a nasal two-note clown or car horn.",
+   "use": "Clown, car or bicycle horn, a silly bump, a goose, a funny intrusion.",
+   "params": {
+    "len": "0.2-1 s (default 0.5)"
+   }
+  },
+  {
+   "kind": "fanfare",
+   "desc": "Short brassy fanfare: three trumpet-like notes rising to a bright held chord (da-da-DAAA).",
+   "use": "Arrival of a hero or a king, an announcement, a big reveal, a win, an official proclamation.",
+   "params": {
+    "len": "1-3 s (default 1.8)"
+   }
+  },
+  {
+   "kind": "shutter",
+   "desc": "Camera shutter click: a crisp mechanical 'k-chk' two-part click.",
+   "use": "Taking a photo, a flash moment, a freeze-frame, paparazzi, a snapshot of memory.",
+   "params": {
+    "len": "n/a"
+   }
+  },
+  {
+   "kind": "wind_gust",
+   "desc": "A single gust of wind: low-passed noise swelling and fading with a faint whistle.",
+   "use": "A strong breeze, a door opening on a stormy night, an eerie pause, a hat blown off, desolation.",
+   "params": {
+    "len": "1-5 s (default 2.5)"
+   }
+  }
+ ],
+ "music_styles": [
+  {
+   "style": "march",
+   "desc": "Brass-band march: oom-pah bass, snare on 2 and 4, fife melody. Heroic, military, historical, parade energy.",
+   "bpm": [
+    105,
+    135
+   ],
+   "keys": [
+    "C",
+    "C#",
+    "Db",
+    "D",
+    "D#",
+    "Eb",
+    "E",
+    "F",
+    "F#",
+    "Gb",
+    "G",
+    "G#"
+   ]
+  },
+  {
+   "style": "playful",
+   "desc": "Bouncy pizzicato + marimba with offbeat plucks and light percussion. Funny facts, cartoon mischief.",
+   "bpm": [
+    103,
+    133
+   ],
+   "keys": [
+    "C",
+    "C#",
+    "Db",
+    "D",
+    "D#",
+    "Eb",
+    "E",
+    "F",
+    "F#",
+    "Gb",
+    "G",
+    "G#"
+   ]
+  },
+  {
+   "style": "tense",
+   "desc": "Low drone, heartbeat pulse, ticking hats, sparse notes. Suspense, danger, countdowns, things going wrong.",
+   "bpm": [
+    85,
+    115
+   ],
+   "keys": [
+    "C",
+    "C#",
+    "Db",
+    "D",
+    "D#",
+    "Eb",
+    "E",
+    "F",
+    "F#",
+    "Gb",
+    "G",
+    "G#"
+   ]
+  },
+  {
+   "style": "bright",
+   "desc": "Four-on-the-floor soft kick, arpeggios, sunny chords. Discovery, upbeat explainers, happy endings.",
+   "bpm": [
+    111,
+    141
+   ],
+   "keys": [
+    "C",
+    "C#",
+    "Db",
+    "D",
+    "D#",
+    "Eb",
+    "E",
+    "F",
+    "F#",
+    "Gb",
+    "G",
+    "G#"
+   ]
+  },
+  {
+   "style": "mystery",
+   "desc": "Slow minor pads with sparse celesta plucks. Unsolved puzzles, secrets, night, wonder.",
+   "bpm": [
+    75,
+    105
+   ],
+   "keys": [
+    "C",
+    "C#",
+    "Db",
+    "D",
+    "D#",
+    "Eb",
+    "E",
+    "F",
+    "F#",
+    "Gb",
+    "G",
+    "G#"
+   ]
+  }
+ ],
+ "ambience": [
+  {
+   "kind": "wind",
+   "desc": "Steady breeze with slow gusts: soft low-passed noise that swells and fades."
+  },
+  {
+   "kind": "birds",
+   "desc": "Daytime birdsong: scattered sparrow-like chirps and trills from left and right over a faint breeze."
+  },
+  {
+   "kind": "crickets",
+   "desc": "Night crickets: a pulsing high chirr from several insects, with a quiet breeze."
+  },
+  {
+   "kind": "water",
+   "desc": "River or stream: continuous flowing babble with soft bubbling and a low rumble."
+  },
+  {
+   "kind": "city",
+   "desc": "Distant city: low traffic rumble, occasional passing swells and far-off horns, faint hum."
+  },
+  {
+   "kind": "crowd",
+   "desc": "Gathered crowd: continuous murmur of many voices, laughter-like bursts and shuffling."
+  }
+ ],
+ "surfaces": [
+  "wood",
+  "stone",
+  "grass",
+  "sand",
+  "snow",
+  "water"
+ ]
+}

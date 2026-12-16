@@ -1,0 +1,11 @@
+{
+  "quality": "1080",
+  "concurrency": "auto",
+  "gl": "auto",
+  "whisper_model": "small.en",
+  "kenney": true,
+  "gpu_pref_asked": false,
+  "gpu_pref_enabled": false,
+  "gpu_pref_paths": [],
+  "gl_detected": ""
+}

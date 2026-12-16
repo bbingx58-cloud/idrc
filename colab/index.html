@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shorts Processor</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--tx:#e8eaf0;--mut:#8b93a5;--acc:#6ea8fe;--ok:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 60px}h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mut);margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:30px;text-align:center;cursor:pointer;color:var(--mut)}
+.drop.on{border-color:var(--acc);color:var(--tx)}.drop b{color:var(--tx)}
+select,button{font:inherit;border-radius:10px;border:1px solid var(--line);background:#0f1218;color:var(--tx);padding:10px 14px}
+button.p{background:var(--acc);color:#0b1220;border:0;font-weight:600;cursor:pointer}button.p:disabled{opacity:.4;cursor:default}
+button.d{border-color:#5b2a2a;color:var(--bad);cursor:pointer}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.big{font-size:54px;font-weight:700;line-height:1}.bar{height:14px;background:#0f1218;border-radius:99px;overflow:hidden;margin:12px 0;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#6ea8fe);transition:width .6s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:6px}
+.k{background:#0f1218;border:1px solid var(--line);border-radius:10px;padding:10px}.k span{display:block;color:var(--mut);font-size:12px}.k b{font-size:18px}
+ol{list-style:none;padding:0;margin:14px 0 0}li{padding:4px 0;color:var(--mut)}li.cur{color:var(--tx);font-weight:600}li.ok{color:var(--ok)}
+li:before{content:"○ "}li.cur:before{content:"▶ "}li.ok:before{content:"✔ "}
+pre{background:#0b0d12;border:1px solid var(--line);border-radius:10px;padding:10px;max-height:240px;overflow:auto;font-size:12px;color:#b6bdcc;white-space:pre-wrap;margin:0}
+a.dl{display:inline-block;background:var(--ok);color:#06210f;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px}
+.err{color:var(--bad)}.hide{display:none}.small{color:var(--mut);font-size:13px}
+</style></head><body><main>
+<h1>🎬 Shorts Processor</h1><div class="sub">Colab T4 &middot; upload the info zip, watch it render live</div>
+
+<div class="card" id="up">
+  <div class="drop" id="drop"><div id="dt">Drop your <b>info .zip</b> here or <b>click to choose</b></div></div>
+  <input type="file" id="file" accept=".zip" class="hide">
+  <div class="row">
+    <select id="q"><option value="1080">1080p HD (recommended)</option><option value="preview">Quick preview (540p)</option><option value="final">1440p (heavy, slow)</option></select>
+    <select id="tabs" title="Browser tabs rendering at once"><option value="auto">Tabs: auto (recommended)</option><option value="2">2 tabs</option><option value="4">4 tabs</option><option value="6">6 tabs</option><option value="8">8 tabs</option><option value="12">12 tabs (many-core only)</option><option value="1">1 tab (most stable)</option></select>
+    <button class="p" id="go" disabled>Start rendering</button><span class="small" id="upmsg"></span>
+  </div>
+</div>
+
+<div class="card hide" id="run">
+  <div class="small" id="fn"></div>
+  <div class="big" id="pct">0%</div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="grid">
+    <div class="k"><span>Time left</span><b id="eta">--</b></div>
+    <div class="k"><span>Frames</span><b id="frames">--</b></div>
+    <div class="k"><span>Speed</span><b id="fps">--</b></div>
+    <div class="k"><span>Elapsed</span><b id="el">0s</b></div>
+  </div>
+  <div class="grid" style="margin-top:10px">
+    <div class="k"><span>GPU load</span><b id="hg">--</b></div>
+    <div class="k"><span>VRAM used</span><b id="hv">--</b></div>
+    <div class="k"><span>CPU load</span><b id="hc">--</b></div>
+  </div>
+  <div class="small" id="hint" style="margin-top:8px"></div>
+  <ol id="stages"></ol>
+  <div class="row"><button class="d" id="cancel">Cancel</button></div>
+</div>
+
+<div class="card hide" id="done"><div style="font-size:20px;font-weight:700;margin-bottom:10px">✅ Your video is ready</div>
+  <a class="dl" id="dl" href="#">Download video zip</a>
+  <div class="small" style="margin-top:10px">Contains the .mp4, thumbnail, post text and QA report. <a href="#" id="again" style="color:var(--acc)">Make another</a></div></div>
+
+<div class="card hide" id="bad"><div class="err" style="font-weight:700;margin-bottom:6px">❌ It failed</div><div id="em"></div>
+  <div class="row"><a href="/report" target="_blank" style="color:var(--acc)" id="rep">Open error report (send it to Claude)</a><a href="#" id="again2" style="color:var(--acc)">Try again</a></div></div>
+
+<div class="card"><div class="small" style="margin-bottom:6px">Live log</div><pre id="log">waiting...</pre></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let file=null,busy=false;
+const fmt=s=>{if(s==null||!isFinite(s))return"--";s=Math.round(s);if(s<60)return s+"s";if(s<3600)return Math.floor(s/60)+"m "+String(s%60).padStart(2,"0")+"s";return Math.floor(s/3600)+"h "+String(Math.floor(s%3600/60)).padStart(2,"0")+"m"};
+function pick(f){if(!f)return;file=f;$("dt").innerHTML="Selected: <b>"+f.name+"</b> ("+(f.size/1048576).toFixed(1)+" MB)";$("go").disabled=false}
+$("drop").onclick=()=>$("file").click();$("file").onchange=e=>pick(e.target.files[0]);
+["dragover","dragenter"].forEach(n=>$("drop").addEventListener(n,e=>{e.preventDefault();$("drop").classList.add("on")}));
+["dragleave","drop"].forEach(n=>$("drop").addEventListener(n,e=>{e.preventDefault();$("drop").classList.remove("on")}));
+$("drop").addEventListener("drop",e=>pick(e.dataTransfer.files[0]));
+$("go").onclick=()=>{if(!file||busy)return;busy=true;$("go").disabled=true;const fd=new FormData();fd.append("zip",file);fd.append("quality",$("q").value);fd.append("tabs",$("tabs").value);
+ const x=new XMLHttpRequest();x.open("POST","/start");x.upload.onprogress=e=>{if(e.lengthComputable)$("upmsg").textContent="Uploading "+Math.round(e.loaded/e.total*100)+"%"};
+ x.onload=()=>{busy=false;let j={};try{j=JSON.parse(x.responseText)}catch(_){}$("upmsg").textContent=x.status==200?"":(j.error||"Upload failed");$("go").disabled=false;poll()};
+ x.onerror=()=>{busy=false;$("upmsg").textContent="Upload failed";$("go").disabled=false};x.send(fd)};
+$("cancel").onclick=()=>{if(confirm("Stop this render?"))fetch("/cancel",{method:"POST"}).then(poll)};
+const again=e=>{e.preventDefault();file=null;$("dt").innerHTML="Drop your <b>info .zip</b> here or <b>click to choose</b>";$("go").disabled=true;$("done").classList.add("hide");$("bad").classList.add("hide");$("up").classList.remove("hide");$("run").classList.add("hide")};
+$("again").onclick=again;$("again2").onclick=again;
+async function poll(){try{const s=await (await fetch("/status")).json();show(s)}catch(e){$("log").textContent="(connection lost, retrying...)"}}
+function show(s){
+ const run=s.state==="running";$("run").classList.toggle("hide",!run);$("up").classList.toggle("hide",run);
+ $("done").classList.toggle("hide",s.state!=="done");$("bad").classList.toggle("hide",s.state!=="error");
+ if(s.state==="done"){$("dl").href="/download/"+encodeURIComponent(s.out);document.title="✅ Done";}
+ if(s.state==="error"){$("em").textContent=s.error;$("rep").classList.toggle("hide",!s.has_report);document.title="❌ Failed"}
+ if(run){$("fn").textContent=s.filename+" · "+({1080:"1080p",preview:"preview",final:"1440p"}[s.quality]||s.quality);
+  $("pct").textContent=Math.floor(s.pct)+"%";$("fill").style.width=s.pct+"%";document.title=Math.floor(s.pct)+"% · rendering";
+  $("el").textContent=fmt(s.elapsed);
+  if(s.hw){$("hg").textContent=s.hw.gpu!=null?s.hw.gpu+"%":"n/a";$("hv").textContent=s.hw.vram!=null?(s.hw.vram/1024).toFixed(1)+" / "+(s.hw.vram_total/1024).toFixed(0)+" GB":"n/a";$("hc").textContent=s.hw.cpu!=null?s.hw.cpu+"% ("+s.hw.cores+" cores)":"n/a"}
+  $("hint").textContent=s.hint||"";
+  if(s.stage===5){$("frames").textContent=s.total?(s.frames+" / "+s.total):(s.rendering_started?"starting browser...":"--");$("fps").textContent=s.fps?s.fps+" fps":"--";$("eta").textContent=s.eta!=null?fmt(s.eta):"calculating...";}
+  else{$("frames").textContent="--";$("fps").textContent="--";$("eta").textContent=s.stage<5?"after the sound steps":"--"}
+  $("stages").innerHTML=s.stages.map((n,i)=>"<li class='"+(i+1<s.stage?"ok":i+1===s.stage?"cur":"")+"'>"+n+(i+1===5&&s.stage===5&&s.total?" — "+Math.round(s.frames/s.total*100)+"%":"")+"</li>").join("")}
+ const L=$("log"),atEnd=L.scrollTop+L.clientHeight>=L.scrollHeight-20;L.textContent=s.log.length?s.log.join("\n"):(run?"starting...":"waiting...");if(atEnd)L.scrollTop=L.scrollHeight}
+setInterval(poll,1000);poll();
+</script></body></html>

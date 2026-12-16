@@ -1,0 +1,113 @@
+{
+ "_comment": "Named positions in the Storybook Valley: {x, z, y}. y = ground height there (bank 6.0, water bed -0.6, bridge deck 6.0). Used by the validator, resolver and engine.",
+ "bridge_mid": {
+  "x": 0,
+  "z": 0,
+  "y": 6
+ },
+ "bridge_south_end": {
+  "x": 0,
+  "z": -26,
+  "y": 6
+ },
+ "bridge_north_end": {
+  "x": 0,
+  "z": 26,
+  "y": 6
+ },
+ "bridge_south_anchor": {
+  "x": -2.7,
+  "z": -37,
+  "y": 6
+ },
+ "quay_south": {
+  "x": 0,
+  "z": -34,
+  "y": 6
+ },
+ "quay_north": {
+  "x": 0,
+  "z": 34,
+  "y": 6
+ },
+ "quay_south_east": {
+  "x": 20,
+  "z": -33.5,
+  "y": 6
+ },
+ "quay_south_west": {
+  "x": -20,
+  "z": -33.5,
+  "y": 6
+ },
+ "main_street_south": {
+  "x": 0,
+  "z": -70,
+  "y": 6
+ },
+ "main_street_north": {
+  "x": 0,
+  "z": 70,
+  "y": 6
+ },
+ "town_square_south": {
+  "x": 0,
+  "z": -45,
+  "y": 6
+ },
+ "town_square_north": {
+  "x": 0,
+  "z": 45,
+  "y": 6
+ },
+ "park_swing": {
+  "x": 70,
+  "z": -75,
+  "y": 6
+ },
+ "park_center": {
+  "x": 70,
+  "z": -75,
+  "y": 6
+ },
+ "church_front": {
+  "x": 24,
+  "z": 47,
+  "y": 6
+ },
+ "mill_front": {
+  "x": -43,
+  "z": -65,
+  "y": 6
+ },
+ "far_meadow": {
+  "x": -200,
+  "z": -250,
+  "y": 6
+ },
+ "near_meadow": {
+  "x": 150,
+  "z": -150,
+  "y": 6
+ },
+ "river_south": {
+  "x": 0,
+  "z": -15,
+  "y": -0.6
+ },
+ "river_mid": {
+  "x": 0,
+  "z": 0,
+  "y": -0.6
+ },
+ "river_north": {
+  "x": 0,
+  "z": 15,
+  "y": -0.6
+ },
+ "river_south_bank_water": {
+  "x": 0,
+  "z": -24,
+  "y": -0.6
+ }
+}

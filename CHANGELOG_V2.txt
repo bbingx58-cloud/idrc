@@ -1,0 +1,19 @@
+# Toolkit v2 — what changed (and why)
+
+Source: a real video made with this system (the "Dancing Plague" short) and a full review of it. v1 banned captions and on-screen text in four places
+(master prompt, playbook, README, style bible). The engine had no caption feature at all, so a Director could not ask for one. v2 fixes that end to end.
+
+| Area | v1 | v2 |
+|---|---|---|
+| Captions | banned | **ON by default**, word-timed from the real voice, phrase-aware, keywords highlighted, caption on frame 1 |
+| On-screen graphics | banned | number pops, count-up counters, place·year labels, banner cards (`overlays`) |
+| Dance | not possible | crowd/actor `dance` pose on the 120-bpm beat |
+| Accuracy | not checked | `meta.sources`, hedging rules, validator warns on "everyone / always / the whole city", long hooks |
+| Period | not checked | `meta.year` / `meta.stylised`; validator warns when the picture would contradict the date |
+| Output | 1440x2560 by default | **1080x1920, 30 fps, high bitrate**, H.264 level 4.2 (plays on old laptops/phones) |
+| Audio | peak ceiling -1.2 dBFS | ceiling -1.8 dBFS so the final true peak stays under -1.0 dBTP after AAC |
+| QA | size/duration/loudness | + caption on first frame + caption coverage, black/frozen frames, H.264 level, true peak, bitrate |
+| Voice guide | - | "..." does not reliably pause in Fish Audio (measured): use break tags; expressive settings; AI-voice disclosure |
+| Master prompt | "One steady voice", no captions | priorities, captions required, accuracy/period/ending rules, claims table, self-review |
+
+All v1 episodes still validate. Everything new is optional and has a default, except that captions are on unless you turn them off.
